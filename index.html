@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz – Produtos Notáveis</title>
+  <style>
+    :root {
+      --azul: #0077cc;
+      --laranja: #ff8c00;
+      --fundo: #f2f6fc;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: var(--fundo);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 95%;
+      background: #fff;
+      margin: 20px 0;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--azul);
+      font-size: 1.8em;
+      margin-bottom: 10px;
+    }
+
+    p.intro {
+      text-align: center;
+      color: #444;
+      font-size: 0.95em;
+      margin-bottom: 25px;
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .question h3 {
+      color: var(--azul);
+      font-size: 1.05em;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    label:hover {
+      background-color: #f9f9f9;
+      transform: scale(1.02);
+    }
+
+    input[type="radio"] {
+      accent-color: var(--laranja);
+      margin-right: 8px;
+      transform: scale(1.2);
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background-color: var(--laranja);
+      color: #fff;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    button:hover {
+      background-color: #e07a00;
+      transform: scale(1.03);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 140, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0); }
+    }
+
+    .progress-container {
+      width: 100%;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 18px;
+      margin: 25px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--azul), var(--laranja));
+      transition: width 0.5s ease;
+    }
+
+    .result {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .correct {
+      color: green;
+    }
+
+    .wrong {
+      color: red;
+    }
+
+    /* 📱 Responsivo */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5em;
+      }
+      label {
+        font-size: 0.95em;
+      }
+      button {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧮 Quiz – Produtos Notáveis 🎯</h1>
+    <p class="intro">Mostre que você domina os padrões da multiplicação algébrica! Responda e veja sua pontuação no final.</p>
+
+    <form id="quizForm">
+      <!-- PERGUNTAS -->
+      <div class="question">
+        <h3>1️⃣ O quadrado da soma de dois termos é:</h3>
+        <label><input type="radio" name="q1" value="A"> (a + b)² = a² + b²</label>
+        <label><input type="radio" name="q1" value="B"> (a + b)² = a² + 2ab + b²</label>
+        <label><input type="radio" name="q1" value="C"> (a + b)² = a² - 2ab + b²</label>
+        <label><input type="radio" name="q1" value="D"> (a + b)² = 2a² + b²</label>
+      </div>
+
+      <div class="question">
+        <h3>2️⃣ Se a = 3 e b = 2, quanto vale (a + b)²?</h3>
+        <label><input type="radio" name="q2" value="A"> 10</label>
+        <label><input type="radio" name="q2" value="B"> 12</label>
+        <label><input type="radio" name="q2" value="C"> 25</label>
+        <label><input type="radio" name="q2" value="D"> 30</label>
+      </div>
+
+      <div class="question">
+        <h3>3️⃣ O resultado de (a - b)² é:</h3>
+        <label><input type="radio" name="q3" value="A"> a² - b²</label>
+        <label><input type="radio" name="q3" value="B"> a² + 2ab + b²</label>
+        <label><input type="radio" name="q3" value="C"> a² - 2ab + b²</label>
+        <label><input type="radio" name="q3" value="D"> a² + b²</label>
+      </div>
+
+      <div class="question">
+        <h3>4️⃣ Calcule: (x + 4)²</h3>
+        <label><input type="radio" name="q4" value="A"> x² + 8x + 16</label>
+        <label><input type="radio" name="q4" value="B"> x² + 4x + 16</label>
+        <label><input type="radio" name="q4" value="C"> x² - 8x + 16</label>
+        <label><input type="radio" name="q4" value="D"> x² + 16x + 8</label>
+      </div>
+
+      <div class="question">
+        <h3>5️⃣ O produto (a + b)(a - b) é igual a:</h3>
+        <label><input type="radio" name="q5" value="A"> a² + b²</label>
+        <label><input type="radio" name="q5" value="B"> a² - b²</label>
+        <label><input type="radio" name="q5" value="C"> 2a² - b²</label>
+        <label><input type="radio" name="q5" value="D"> a² + 2ab + b²</label>
+      </div>
+
+      <div class="question">
+        <h3>6️⃣ Calcule: (x + 3)(x - 3)</h3>
+        <label><input type="radio" name="q6" value="A"> x² + 6x + 9</label>
+        <label><input type="radio" name="q6" value="B"> x² - 6x + 9</label>
+        <label><input type="radio" name="q6" value="C"> x² - 9</label>
+        <label><input type="radio" name="q6" value="D"> x² + 9</label>
+      </div>
+
+      <div class="question">
+        <h3>7️⃣ O resultado de (2x + 5)² é:</h3>
+        <label><input type="radio" name="q7" value="A"> 4x² + 25</label>
+        <label><input type="radio" name="q7" value="B"> 4x² + 10x + 25</label>
+        <label><input type="radio" name="q7" value="C"> 4x² + 20x + 25</label>
+        <label><input type="radio" name="q7" value="D"> 2x² + 10x + 25</label>
+      </div>
+
+      <div class="question">
+        <h3>8️⃣ Complete: (3x - 2)² =</h3>
+        <label><input type="radio" name="q8" value="A"> 9x² - 4</label>
+        <label><input type="radio" name="q8" value="B"> 9x² - 12x + 4</label>
+        <label><input type="radio" name="q8" value="C"> 9x² + 12x + 4</label>
+        <label><input type="radio" name="q8" value="D"> 6x² - 4x + 4</label>
+      </div>
+
+      <div class="question">
+        <h3>9️⃣ Qual das opções NÃO representa um produto notável?</h3>
+        <label><input type="radio" name="q9" value="A"> (a + b)² = a² + 2ab + b²</label>
+        <label><input type="radio" name="q9" value="B"> (a - b)² = a² - 2ab + b²</label>
+        <label><input type="radio" name="q9" value="C"> (a + b)(a - b) = a² - b²</label>
+        <label><input type="radio" name="q9" value="D"> (a + b + c)² = a² + b² + c²</label>
+      </div>
+
+      <div class="question">
+        <h3>🔟 Simplifique: (x + 7)(x - 7)</h3>
+        <label><input type="radio" name="q10" value="A"> x² + 14x + 49</label>
+        <label><input type="radio" name="q10" value="B"> x² - 49</label>
+        <label><input type="radio" name="q10" value="C"> x² - 14x + 49</label>
+        <label><input type="radio" name="q10" value="D"> x² + 49</label>
+      </div>
+
+      <button type="button" onclick="verificarRespostas()">Verificar Respostas</button>
+    </form>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <script>
+    function verificarRespostas() {
+      const respostasCorretas = {
+        q1: "B",
+        q2: "C",
+        q3: "C",
+        q4: "A",
+        q5: "B",
+        q6: "C",
+        q7: "C",
+        q8: "B",
+        q9: "D",
+        q10: "B"
+      };
+
+      let pontuacao = 0;
+      let total = 10;
+
+      for (let i = 1; i <= total; i++) {
+        const pergunta = document.querySelector(`input[name="q${i}"]:checked`);
+        if (pergunta && pergunta.value === respostasCorretas[`q${i}`]) {
+          pontuacao++;
+        }
+      }
+
+      const percentual = (pontuacao / total) * 100;
+      document.getElementById("progressBar").style.width = percentual + "%";
+
+      const resultado = document.getElementById("resultado");
+      if (pontuacao >= 8) {
+        resultado.innerHTML = `🎉 Parabéns! Você acertou <span class="correct">${pontuacao}</span> de ${total}. Excelente domínio dos produtos notáveis!`;
+      } else if (pontuacao >= 5) {
+        resultado.innerHTML = `👍 Bom trabalho! Você acertou <span class="correct">${pontuacao}</span> de ${total}. Continue praticando!`;
+      } else {
+        resultado.innerHTML = `📘 Você acertou <span class="wrong">${pontuacao}</span> de ${total}. Que tal revisar os produtos notáveis e tentar novamente?`;
+      }
+    }
+  </script>
+</body>
+</html>
